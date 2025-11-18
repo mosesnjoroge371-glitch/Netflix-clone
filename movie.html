@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Movie player</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main
+      style="padding: 24px; color: #fff; background: #000; min-height: 100vh"
+    >
+      <a
+        href="index.html"
+        style="color: #fff; display: inline-block; margin-bottom: 12px"
+        >← Back</a
+      >
+      <h1 id="movie-title">Loading...</h1>
+      <p id="movie-desc" style="color: #ccc; max-width: 800px"></p>
+      <div id="player-wrap" style="margin-top: 16px">
+        <!-- video inserted here -->
+      </div>
+      <p style="margin-top: 18px"><a href="profile.html">Profile</a></p>
+    </main>
+
+    <script>
+      (function () {
+        // mapping of movie keys to YouTube video IDs and metadata (demo)
+        const catalog = {
+          "big-bang": {
+            title: "The Big Bang Theory",
+            youtubeId: "zxyHZiKW9eU",
+            desc: "Clip from The Big Bang Theory TV series.",
+          },
+          "demon-slayer-infinity-castle": {
+            title: "Demon Slayer: Infinity Castle",
+            youtubeId: "rkXLcEYW-0I",
+            desc: "Clip from Demon Slayer anime series.",
+          },
+          download: {
+            title: "Generic Title",
+            youtubeId: "dQw4w9WgXcQ",
+            desc: "Placeholder video entry.",
+          },
+          "download-1": {
+            title: "Trailer 1",
+            youtubeId: "zxyHZiKW9eU",
+            desc: "Entertainment trailer.",
+          },
+          "download-2": {
+            title: "Trailer 2",
+            youtubeId: "rkXLcEYW-0I",
+            desc: "Entertainment trailer.",
+          },
+          "flash-season-1": {
+            title: "The Flash — Season 1",
+            youtubeId: "dQw4w9WgXcQ",
+            desc: "Clip from The Flash TV series.",
+          },
+          images: {
+            title: "Generic Title 5",
+            youtubeId: "zxyHZiKW9eU",
+            desc: "Placeholder video entry.",
+          },
+          "images-1": {
+            title: "Generic Title 4",
+            youtubeId: "rkXLcEYW-0I",
+            desc: "Placeholder video entry.",
+          },
+          "last-air-bender": {
+            title: "The Last Airbender",
+            youtubeId: "F4D3Ld1d2VU",
+            desc: "Clip from The Last Airbender animated series.",
+          },
+          shameless: {
+            title: "Shameless",
+            youtubeId: "5EuKSFZgBh0",
+            desc: "Clip from Shameless TV series.",
+          },
+          "the-good-doctor": {
+            title: "The Good Doctor",
+            youtubeId: "0CqGWq0nV9M",
+            desc: "Clip from The Good Doctor TV series.",
+          },
+          lucifer: {
+            title: "Lucifer",
+            youtubeId: "kxb9VNhzPJE",
+            desc: "Clip from Lucifer TV series.",
+          },
+          "sex-education": {
+            title: "Sex Education",
+            youtubeId: "PExKe41I3IA",
+            desc: "Clip from Sex Education TV series.",
+          },
+          mv5: {
+            title: "Generic Title 6",
+            youtubeId: "zxyHZiKW9eU",
+            desc: "Placeholder video entry.",
+          },
+          "money-heist": {
+            title: "Money Heist",
+            youtubeId: "ALxM6CI3pAU",
+            desc: "Clip from Money Heist (La Casa de Papel) TV series.",
+          },
+        };
+
+        function qs(name) {
+          const params = new URLSearchParams(window.location.search);
+          return params.get(name);
+        }
+
+        const key = qs("movie") || "";
+        const meta = catalog[key] || {
+          title: key || "Unknown movie",
+          youtubeId: "dQw4w9WgXcQ",
+          desc: "",
+        };
+
+        document.getElementById("movie-title").textContent = meta.title;
+        if (meta.desc)
+          document.getElementById("movie-desc").textContent = meta.desc;
+
+        const playerWrap = document.getElementById("player-wrap");
+
+        // Create YouTube iframe embed
+        if (meta.youtubeId) {
+          const iframe = document.createElement("iframe");
+          iframe.width = Math.min(window.innerWidth - 40, 960);
+          iframe.height = Math.round((iframe.width / 16) * 9); // 16:9 aspect ratio
+          iframe.src = `https://www.youtube.com/embed/${meta.youtubeId}?autoplay=1`;
+          iframe.title = meta.title;
+          iframe.frameborder = "0";
+          iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+          iframe.style.display = "block";
+          iframe.style.maxWidth = "100%";
+          playerWrap.appendChild(iframe);
+        }
+      })();
+    </script>
+  </body>
+</html>

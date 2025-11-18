@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="shortcut icon"
+      href="./icons8-netflix-logo-100.png"
+      type="image/x-icon"
+    />
+    <title>NETFLIX</title>
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Font Awesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <i class="fa-solid fa-magnifying-glass active" aria-hidden="true"></i>
+      <i class="fa-solid fa-house" aria-hidden="true"></i>
+      <i class="fa-solid fa-clapperboard" aria-hidden="true"></i>
+      <i class="fa-solid fa-tv" aria-hidden="true"></i>
+      <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+      <i class="fa-solid fa-plus" aria-hidden="true"></i>
+    </aside>
+
+    <!-- Top Navigation (shows on small screens) -->
+    <header class="topnav">
+      <nav>
+        <a class="nav-item" data-link="index.html" aria-label="Home">
+          <i class="fa-solid fa-house"></i>
+        </a>
+        <a class="nav-item" data-link="search.html" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+        <a class="nav-item" data-link="tv.html" aria-label="TV Shows">
+          <i class="fa-solid fa-tv"></i>
+        </a>
+        <a class="nav-item" data-link="movies.html" aria-label="Movies">
+          <i class="fa-solid fa-clapperboard"></i>
+        </a>
+        <a class="nav-item" data-link="mylist.html" aria-label="My List">
+          <i class="fa-solid fa-bookmark"></i>
+        </a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- Hero Section (now uses an inline playable video for Money Heist) -->
+      <section class="hero">
+        <video
+          id="hero-video"
+          class="hero-video"
+          muted
+          autoplay
+          loop
+          playsinline
+          poster="./images/hq720.jpg"
+          src="https://www.youtube.com/embed/_InqQJRqGW4?si=-Ila_voETC1g7iUV"
+        ></video>
+
+        <div class="hero-info">
+          <h3 class="series-label">SERIES</h3>
+          <h2 class="hero-title">MONEY HEIST <br /><span>Season 1</span></h2>
+
+          <p class="rating">
+            <img src="imdb.png" class="imdb-logo" alt="IMDB rating logo" />
+            <span>8.8/10</span>
+          </p>
+
+          <p class="streams">2B+ Streams</p>
+          <div class="buttons">
+            <a class="play-btn" href="movie.html?movie=money-heist">Play</a>
+            <a class="trailer-btn" href="movie.html?movie=money-heist">Watch Trailer</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- New This Week -->
+      <section class="row">
+        <h2>New this week</h2>
+        <div class="movie-row" role="list">
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=download-1"
+            title="Poster 1"
+          >
+            <img src="./images/download-1.jpg" alt="Poster 1" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Poster 1</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=download-2"
+            title="Poster 2"
+          >
+            <img src="./images/download-2.jpg" alt="Poster 2" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Poster 2</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=flash-season-1"
+            title="Flash Season 1"
+          >
+            <img src="./images/flash-season-1.jpg" alt="Flash Season 1" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Flash S1</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=images-1"
+            title="Poster 4"
+          >
+            <img src="./images/images-1.jpg" alt="Poster 4" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Poster 4</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=images"
+            title="Poster 5"
+          >
+            <img src="./images/images.jpg" alt="Poster 5" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Poster 5</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=mv5"
+            title="Poster 6"
+          >
+            <img src="./images/mv5.jpg" alt="Poster 6" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Poster 6</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=demon-slayer-infinity-castle"
+            title="Demon Slayer"
+          >
+            <img
+              src="./images/demon-slayer-infinity-castle.jpg"
+              alt="Demon Slayer"
+            />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Demon Slayer</span>
+            </div>
+          </a>
+        </div>
+      </section>
+      <!-- Trending  -->
+      <section class="row">
+        <h2>Trending Now</h2>
+        <div class="movie-row" role="list">
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=big-bang"
+            title="Big Bang"
+          >
+            <img src="./images/big-bang.jpg" alt="Big Bang" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Big Bang</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=download"
+            title="Download"
+          >
+            <img src="./images/download.jpg" alt="Download" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Poster</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=last-air-bender"
+            title="Last Airbender"
+          >
+            <img src="./images/last-air-bender.jpg" alt="Last Airbender" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Last Airbender</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=shameless"
+            title="Shameless"
+          >
+            <img src="./images/shameless.jpg" alt="Shameless" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Shameless</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=the-good-doctor"
+            title="The Good Doctor"
+          >
+            <img src="./images/the-good-doctor.jpg" alt="The Good Doctor" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">The Good Doctor</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=lucifer"
+            title="Lucifer"
+          >
+            <img src="./images/lucifer.jpg" alt="Lucifer" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Lucifer</span>
+            </div>
+          </a>
+          <a
+            class="movie-thumb"
+            role="listitem"
+            href="movie.html?movie=sex-education"
+            title="Sex Education"
+          >
+            <img src="./images/sex-education.jpg" alt="Sex Education" />
+            <div class="overlay">
+              <i class="fa-solid fa-play"></i
+              ><span class="movie-title">Sex Education</span>
+            </div>
+          </a>
+        </div>
+      </section>
+      <!-- sentinel for vertical infinite loading -->
+      <div id="page-end-sentinel"></div>
+      <script src="./script.js"></script>
+    </main>
+  </body>
+</html>

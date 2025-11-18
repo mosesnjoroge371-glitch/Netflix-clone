@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Forgot Password</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="auth-page">
+    <form id="forgot-form" class="auth-form">
+      <h1>Forgot Password</h1>
+
+      <div class="request">
+        <label>Enter your email to receive a reset code (demo)
+          <input type="email" name="email" required>
+        </label>
+        <div class="info-request" aria-live="polite"></div>
+        <button type="button">Request reset code</button>
+      </div>
+
+      <div class="reset" style="display:none">
+        <label>Email
+          <input type="email" name="email-reset" required>
+        </label>
+        <label>Code
+          <input type="text" name="code" required>
+        </label>
+        <label>New password
+          <input type="password" name="new-password" required minlength="6">
+        </label>
+        <div class="info-reset" aria-live="polite"></div>
+        <button type="button">Reset password</button>
+      </div>
+
+      <p><a href="login.html">Back to login</a></p>
+      <p><a href="index.html">Back to home</a></p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
